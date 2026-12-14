@@ -25,6 +25,10 @@ public class PerfilService {
         try {
             String sql = "SELECT * FROM perfil";
             lista = jdbc.query(sql, this::rowPerfil);
+
+            if(lista.size() > 1) {
+                throw new IllegalStateException("Solo se permite 1 unico usuario");
+            }
         } catch (DataAccessException e) {
             System.out.println(e.getMessage());
         }
