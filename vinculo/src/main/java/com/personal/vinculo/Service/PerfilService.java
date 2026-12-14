@@ -5,6 +5,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -29,6 +30,29 @@ public class PerfilService {
         }
         return lista;
     }
+
+    public String registrarPerfil(Perfil usu) {
+        String sql = "INSERT INTO usuarios (nombre, email, avatar_url, zona_horaria, "
+                + "objetivo_interacciones_semana, umbral_relacion_fuerte, cadencia_por_defecto_dias, "
+                + "preferencias, integraciones) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try {
+            jdbc.update(sql,
+                    usu.getNombre(),
+                    usu.getEmail(),
+                    usu.getAvatarURI(),
+                    usu.getZonaHoraria(),
+                    usu.getObjetivoInteraccionesSemana(),
+                    usu.getUmbralRelacionFuerte(),
+                    usu.getCadenciaDefectoDias(),
+                    usu.getPreferencias(),
+                    usu.getIntegraciones());
+        } catch (Exception e) {
+            System.out.println("[Error al registrar perfil]");
+        }
+        return "[Perfil registrado correctamente]";
+    }
+
+
 
     private Perfil rowPerfil(ResultSet rs, int rowNum) throws SQLException {
         Perfil usuario = new Perfil();
